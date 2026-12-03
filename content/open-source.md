@@ -7,7 +7,7 @@ toc: true
 My upstream work centers on firmware that boots servers and devices, the
 protocols they use to prove what they are running, and getting software to run
 well on new hardware. Everything below is merged upstream, except the U-Boot
-virtio RTC driver and the Linux patches, which are applied in their
+virtio RTC driver and the Linux dma-buf fix, which are applied in their
 maintainers' trees and on their way to mainline; each item links to the change
 itself.
 
@@ -51,6 +51,9 @@ SpacemiT K1, on the Milk-V Jupiter:
   end of DRAM and passed 8 GiB to Linux.
 - [spacemit: k1: initialise the EEPROM index in read_ddr_info()](https://source.denx.de/u-boot/u-boot/-/commit/7009e73cafc88773a502be8a94713d81ec3d0516)
 - [configs: k1: enable GigaDevice SPI NOR flash support](https://source.denx.de/u-boot/u-boot/-/commit/f1fd97b340b601ab684c2e206d9ffa18dbab8322)
+- [usb: onboard-hub: Add support for VIA Labs VL817](https://source.denx.de/u-boot/u-boot/-/commit/693e968cc4f847f4c22f6352d3aff70b91ccb28e)
+  — the USB ports on the Jupiter and the BPI-F3 sit behind a VL817 hub that
+  must be powered and taken out of reset before U-Boot can see any device.
 - [configs: spacemit_k1: Enable onboard USB hub support](https://source.denx.de/u-boot/u-boot/-/commit/d28d5f8162865bf76d6fab677a926b3797a0ff8d)
 - [MAINTAINERS: spacemit: k1: add Hung-Chun Tseng as reviewer](https://source.denx.de/u-boot/u-boot/-/commit/83b0cb0675f5a016ade619b735ed7b9f5f884a12)
 
@@ -140,11 +143,14 @@ kernels for CPUs:
 
 ## Linux kernel
 
-Applied by the subsystem maintainers and in linux-next, not yet in mainline:
+In mainline since Linux 7.4-rc5:
 
-- [reset: spacemit: Fix the RCPU2 PWM reset registers](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=168cae7e87463)
+- [reset: spacemit: Fix the RCPU2 PWM reset registers](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=168cae7e87463c34758db2b51537937a29b753f1)
   — every RCPU2 PWM reset on the SpacemiT K1 pointed at PWM9's register, so
   resetting PWM0 to PWM8 acted on PWM9 instead.
+
+Applied by the dma-buf maintainers and in linux-next, not yet in mainline:
+
 - [dma-buf: fix stale return value documentation for dma_buf_set_name()](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=cc5d6dbe488d)
 
 ## Android kernel
