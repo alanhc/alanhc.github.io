@@ -18,7 +18,7 @@ Also comfortable with performance profiling (perf, uftrace) and IPMI/Redfish pro
 open-source work and cross-domain collaboration.
 ## Experience
 - **MediaTek Corporation**
-- **Embedded Software Engineer**  _Hsinchu, Taiwan, Sep 2025 – Present_
+- **Project System Integration Engineer**  _Hsinchu, Taiwan, Sep 2025 – Present_
 	- `Android`, `AOSP`, `Platform`, `Bring-up`, `Gerrit`, `Build/Flash Automation`, `Device Farm`, `AI Agent`, `Embedded Systems`
 - Took part in bring-up of an Android vendor upgrade from Android 14 to 18, booting to the home screen.
 - Built AI agent skills that automate repetitive Android platform work: pulling Gerrit changes and validating them

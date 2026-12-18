@@ -103,6 +103,12 @@ with the platform.
   way back. The fix marks the backup valid before deriving new keys and rolls
   back every failure arm, with unit tests that fail against the old code.
 - [Assert the exact key update callback sequence in KEY_UPDATE tests](https://github.com/DMTF/libspdm/pull/4087)
+- [Restore negotiated algorithms when NEGOTIATE_ALGORITHMS fails](https://github.com/DMTF/libspdm/pull/4088)
+  — the responder wrote the selected algorithms into the connection before
+  validating them, so a rejected request leaked its choices into the next
+  attempt.
+- [Restore negotiated algorithms when the ALGORITHMS response is rejected](https://github.com/DMTF/libspdm/pull/4122)
+  — the same fix on the requester side.
 
 ### OpenPRoT pldm-lib
 
@@ -141,6 +147,14 @@ kernels for CPUs:
 - [Enable 43 more test_core.py tests on the CPU backend](https://github.com/triton-lang/triton-cpu/pull/324)
 - [Honor the mask in tl.histogram](https://github.com/triton-lang/triton-cpu/pull/329)
 
+[spine-triton](https://github.com/spacemit-com/spine-triton) is SpacemiT's
+Triton backend for its RISC-V CPUs:
+
+- [Fix xsmtvdot feature name and stale imports in examples](https://github.com/spacemit-com/spine-triton/pull/38)
+  — the compiler asked LLVM for `xsmtvdoti`, a name it does not know, so
+  every kernel was built without the extension and with a warning; found on
+  a Milk-V Jupiter.
+
 ## Linux kernel
 
 In mainline since Linux 7.4-rc5:
@@ -156,7 +170,10 @@ Applied by the dma-buf maintainers and in linux-next, not yet in mainline:
 ## Android kernel
 
 Documentation fixes in the Android Common Kernel (`kernel/common`), for the
-binder, dma-buf, dma-heap and UFS interfaces:
+binder, dma-buf, dma-heap and UFS interfaces. The binder and UFS fixes were
+also backported to `android17-6.18`
+([4235320](https://android-review.googlesource.com/c/kernel/common/+/4235320),
+[4268863](https://android-review.googlesource.com/c/kernel/common/+/4268863)):
 
 - [binder: fix kernel-doc for struct binder_priority](https://android-review.googlesource.com/c/kernel/common/+/4232024)
 - [dma-buf: fix kernel-doc for dma_buf_set_name()](https://android-review.googlesource.com/c/kernel/common/+/4202123)
